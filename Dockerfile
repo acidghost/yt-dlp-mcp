@@ -11,7 +11,7 @@ ARG BUILD_COMMIT=unknown
 RUN just version="${BUILD_VERSION}" commit_sha="${BUILD_COMMIT}" build \
     && mv build/yt-dlp-mcp-linux-* /usr/local/bin/yt-dlp-mcp
 
-FROM ghcr.io/acidghost/yt-dlp-oci:2026.11.23-0@sha256:50a9ae95a4daa0a8df68d9fb06f3b6c53a8b20fce221168e177410c38d0b1d13
+FROM ghcr.io/acidghost/yt-dlp-oci:2026.12.6-0@sha256:ca15afc9a41707b9ef4e9674b6093c10698b62bd274bf4c27520eee27eae7972
 COPY --from=builder /usr/local/bin/yt-dlp-mcp /usr/local/bin/yt-dlp-mcp
 EXPOSE 3000
 ENTRYPOINT ["/usr/local/bin/yt-dlp-mcp"]
